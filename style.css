@@ -1,317 +1,513 @@
-@import url('https://fonts.googleapis.com/css2?family=poppins:wght@300;400;500;600;700;800;900&display=sawp');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 
-*{
+:root {
+    --bg: #000000;
+    --text: #ededed;
+    --accent: #00abf0;
+    --accent-dark: #081b29;
+}
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'poppins', sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
-body{
-    color: #ededed;
+
+body {
+    color: var(--text);
+    background: var(--bg);
 }
-.header{
+
+.header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    padding: 20px 10%;
-    background: transparent;
+    padding: 16px 10%;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 100;
+    z-index: 200;
+    animation: fadeInDown 0.7s ease both;
 }
 
-.logo{
+.logo {
     position: relative;
-    font-size: 25px;
-    color: #ededed;
+    font-size: clamp(22px, 2.4vw, 26px);
+    color: var(--text);
     text-decoration: none;
     font-weight: 600;
 }
-.logo::before{
+
+.logo::before {
     content: '';
     position: absolute;
     top: 0;
     right: 0;
     width: 100%;
     height: 100%;
-    background: black;
-    animation: showRight 1s ease forwards;
-    animation-delay: .4s;
+    background: var(--bg);
+    display: none;
 }
 
-.navbar a{
-    font-size: 18px;
-    color: #ededed;
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.navbar a {
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: var(--text);
     text-decoration: none;
     font-weight: 500;
-    margin-left: 35px;
-    transition: .3s;
+    transition: 0.3s;
 }
 
 .navbar a:hover,
-.navbar a.active{
-    color: #00abf0;
+.navbar a.active {
+    color: var(--accent);
 }
 
-.home{
-    height: 100vh;
-    background: url(Tanay2.jpg) no-repeat;
-    background-size: cover;
-    background-position: center;
+.home,
+.home2 {
+    position: relative;
+    min-height: 100svh;
     display: flex;
     align-items: center;
-    padding: 0 10%;
+    padding: 110px 10% 80px;
+    overflow: hidden;
 }
-.home-content{
-    max-width: 600px;
+
+.home {
+    background: url(Tanay2.jpg) no-repeat center / cover;
 }
-.home-content h1{
+
+.home2 {
+    background: url(awesome.jpeg) no-repeat center / cover;
+}
+
+.home-content,
+.home-content2 {
     position: relative;
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 1.2;
-}
-.home-content h1::before{
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
-    background: black;
-    animation: showRight 1s ease forwards;
-    animation-delay: 1s;
-}
-.home-content h3{
-    position: relative;
-    font-size: 32px;
-    font-weight: 700;
-    color: #00abf0;
-}
-.home-content h3::before{
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
-    background: black;
-    animation: showRight 1s ease forwards;
-    animation-delay: 1.3s;
-}
-.home-content p{
-    position: relative;
-    font-size: 16px;
-    margin: 20px 0 40px;
-}
-.home-content p::before{
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
-    background: black;
-    animation: showRight 1s ease forwards;
-    animation-delay: 1.6s;
-}
-.home-content .btn-box{
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    height: 50px;
-    width:345px;
-}
-.home-content .btn-box::before{
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
-    background: black;
-    animation: showRight 1s ease forwards;
-    animation-delay: 1.9s;
+    max-width: 680px;
     z-index: 2;
 }
-.btn-box a{
+
+.home-content h1,
+.home-content2 h1 {
+    position: relative;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.18;
+    animation: fadeInUp 0.75s ease 0.2s both;
+}
+
+.home-content h1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    display: none;
+}
+
+.home-content h3 {
+    position: relative;
+    margin-top: 6px;
+    font-size: clamp(24px, 3.5vw, 32px);
+    font-weight: 700;
+    color: var(--accent);
+    animation: fadeInUp 0.75s ease 0.35s both;
+}
+
+.home-content h3::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    display: none;
+}
+
+.home-content p,
+.home-content2 p {
+    position: relative;
+    font-size: clamp(15px, 1.7vw, 18px);
+    line-height: 1.6;
+    margin: 18px 0 30px;
+    animation: fadeInUp 0.75s ease 0.5s both;
+}
+
+.home-content p::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    display: none;
+}
+
+.home-content .btn-box {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: min(100%, 360px);
+    min-height: 52px;
+    animation: fadeInUp 0.75s ease 0.65s both;
+}
+
+.home-content .btn-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    display: none;
+}
+
+.btn-box a {
     position: relative;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: 150px;
-    height:100%;
-    background: #00abf0;
-    border: 2px solid #00abf0;
+    flex: 1 1 160px;
+    min-height: 52px;
+    padding: 0 16px;
+    background: var(--accent);
+    border: 2px solid var(--accent);
     border-radius: 8px;
-    font-size: 19px;
-    color: #081b29;
+    font-size: 18px;
+    color: var(--accent-dark);
     text-decoration: none;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 0.6px;
     z-index: 1;
     overflow: hidden;
-    transition: .5s;
-}
-.btn-box a:hover{
-    color: #00abf0;
+    transition: 0.5s;
 }
 
-.btn-box a:nth-child(2){
+.btn-box a:hover {
+    color: var(--accent);
+}
+
+.btn-box a:nth-child(2) {
     background: transparent;
-    color: #00abf0;
+    color: var(--accent);
 }
-.btn-box a:nth-child(2):hover{
-    color: #081b29;
+
+.btn-box a:nth-child(2):hover {
+    color: var(--accent-dark);
 }
-.btn-box a:nth-child(2)::before{
-    background: #00abf0;
+
+.btn-box a:nth-child(2)::before {
+    background: var(--accent);
 }
-.btn-box a::before{
+
+.btn-box a::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     width: 0;
     height: 100%;
-    background:#081b29;
+    background: var(--accent-dark);
     z-index: -1;
-    transition: .5s;
+    transition: 0.5s;
 }
-.btn-box a:hover:before{
+
+.btn-box a:hover::before {
     width: 100%;
 }
-.home-sci{
+
+.home-sci {
     position: absolute;
-    bottom: 40px;
+    left: 10%;
+    bottom: 32px;
     width: 170px;
     display: flex;
     justify-content: space-between;
-
+    z-index: 2;
 }
-.home-sci::before{
+
+.home-sci::before {
     content: '';
     position: absolute;
     top: 0;
     right: 0;
     width: 100%;
     height: 100%;
-    background: black;
-    animation: showRight 1s ease forwards;
-    animation-delay: 2.4s;
-    z-index: 2;
+    background: var(--bg);
+    display: none;
 }
-.home-sci a{
+
+.home-sci a {
     position: relative;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: 40px;
-    height:40px;
+    width: 42px;
+    height: 42px;
     background: transparent;
-    border: 2px solid #00abf0;
+    border: 2px solid var(--accent);
     border-radius: 50%;
     font-size: 20px;
-    color: #00abf0;
+    color: var(--accent);
     text-decoration: none;
     z-index: 1;
     overflow: hidden;
-    transition: .5s;
+    transition: 0.5s;
+    animation: fadeInUp 0.7s ease both;
 }
-.home-sci a:hover{
-    color: red;
+
+.home-sci a:nth-child(1) {
+    animation-delay: 0.8s;
 }
-.home-sci a::before{
+
+.home-sci a:nth-child(2) {
+    animation-delay: 0.9s;
+}
+
+.home-sci a:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.home-sci a:hover {
+    color: #ffffff;
+}
+
+.home-sci a::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     width: 0;
     height: 100%;
-    background:#00abf0;
+    background: var(--accent);
     z-index: -1;
-    transition: .5s;
+    transition: 0.5s;
 }
-.home-sci a:hover::before{
-   
-    width: 100;
+
+.home-sci a:hover::before {
+    width: 100%;
 }
-.home-imgHover{
+
+.home-imgHover,
+.home-imgHover2 {
     position: absolute;
     top: 0;
-    right: 62px;
-    width: 750px;
+    right: 0;
+    width: min(48vw, 760px);
     height: 100%;
     background: transparent;
-    transition: 3s;
-    animation: manipActiveHover .1s forwards;
+    transition: 0.6s;
+    animation: manipActiveHover 0.1s forwards;
     animation-delay: 4s;
     pointer-events: none;
 }
-.home-imgHover:hover{
-    background-color: rgb(0, 0, 0);
-    opacity: .8;
-}   
-.home-imgHover::after{
+
+.home-imgHover:hover,
+.home-imgHover2:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.home-imgHover::after,
+.home-imgHover2::after {
     content: '';
     position: absolute;
     top: 0;
     right: 0;
     width: 150%;
     height: 100%;
-    background: black;
-    animation: showRight 1s ease forwards;
-    animation-delay: 3s;
-    z-index: 100;
-}
-.home2{
-    height: 100vh;
-    background: url(awesome.jpeg) no-repeat;
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    padding: 0 10%;
-}
-.home-imgHover2{
-    position: absolute;
-    top: 0;
-    right: 62px;
-    width: 500px;
-    height: 100%;
-    background: transparent;
-    transition: 3s;
-    animation: manipActiveHover .1s forwards;
-    animation-delay: 4s;
-    pointer-events: none;
-}
-.home-imgHover2:hover{
-    background-color: black;
-    opacity: .8;
-}
-.home-imgHover2::after{
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 150%;
-    height: 100%;
-    background: black;
-    animation: showRight 1s ease forwards;
-    animation-delay: 3s;
-    z-index: 100;
+    background: var(--bg);
+    display: none;
 }
 
+.home-content2 .src {
+    width: min(100%, 460px);
+    display: block;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
 
-@keyframes showRight{
-    100%{
+@media (max-width: 1200px) {
+    .header,
+    .home,
+    .home2 {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .home-sci {
+        left: 6%;
+    }
+}
+
+@media (max-width: 992px) {
+    .header {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .navbar {
+        max-width: 70%;
+        justify-content: flex-end;
+    }
+
+    .home-imgHover,
+    .home-imgHover2 {
+        display: none;
+    }
+
+    .home {
+        background-position: 72% center;
+    }
+
+    .home2 {
+        background-position: 65% center;
+    }
+
+    .home-content2 {
+        max-width: 78%;
+    }
+
+    .home-content2 .src {
+        width: min(100%, 560px);
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar {
+        max-width: 100%;
+        justify-content: flex-start;
+        row-gap: 8px;
+    }
+
+    .home,
+    .home2 {
+        align-items: flex-start;
+        padding-top: 130px;
+        padding-bottom: 24px;
+    }
+
+    .home {
+        background-position: 75% top;
+    }
+
+    .home2 {
+        background-position: center top;
+    }
+
+    .home-content .btn-box {
+        width: 100%;
+    }
+
+    .home-content2 {
+        max-width: 100%;
+    }
+
+    .home-sci {
+        position: static;
+        margin-top: 28px;
+    }
+
+    .home-content2 .src {
+        width: 100%;
+        max-width: none;
+        object-fit: cover;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        gap: 10px 14px;
+    }
+
+    .btn-box a {
+        flex: 1 1 100%;
+        font-size: 16px;
+    }
+
+    .home-content p,
+    .home-content2 p {
+        margin-bottom: 20px;
+    }
+
+    .home {
+        background-position: 78% top;
+    }
+
+    .home2 {
+        background-position: center top;
+    }
+
+    .home-content2 .src {
+        border-radius: 10px;
+    }
+}
+
+@keyframes showRight {
+    100% {
         width: 0;
     }
 }
-@keyframes manipActiveHover{
-    100%{
+
+@keyframes manipActiveHover {
+    100% {
         pointer-events: auto;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
